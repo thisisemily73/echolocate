@@ -27,6 +27,22 @@ var exit_world_pos: Vector2 = Vector2.ZERO
 func _ready() -> void:
 	generate_maze()
 
+	# Find all open path tiles (not walls, not right next to the player's start)
+	var open_tiles: Array[Vector2i] = []
+	for r in range(ROWS):
+		for c in range(COLS):
+			# Flip `maze[r][c] == 0` to `== 1` if your maze array uses 1 for paths
+			if maze[r][c] == 0 and Vector2i(c, r).distance_to(Vector2i(1, 1)) > 5:
+				open_tiles.append(Vector2i(c, r))
+
+	# Put the Enemy on a random open hallway tile!
+	var enemy := get_node_or_null("Enemy")
+	if enemy and open_tiles.size() > 0:
+		var pick: Vector2i = open_tiles.pick_random()
+		var local_pos = tilemaplayer.map_to_local(pick)
+		enemy.global_position = tilemaplayer.to_global(local_pos)
+
+
 # Fill the entire 25x25 grid with walls (1s)
 func reset_maze():
 	maze = []
@@ -63,7 +79,6 @@ func generate_maze():
 	player.global_position = start_world_pos
 
 
-
 func carve_passage(row, col):
 	# Jump by 2 tiles at a time so there's always a 1-tile wall separating hallways
 	var directions = [
@@ -87,7 +102,7 @@ func carve_passage(row, col):
 		# Only dig if that spot is inside the border AND is still a wall (unvisited)
 		if (
 			new_row > 0 and new_row < ROWS - 1 and
-			new_col > 0 and new_col < COLS - 1 and 
+			new_col > 0 and new_col < COLS - 1 and
 			maze[new_row][new_col] == 1
 			):
 				maze[new_row][new_col] = 0
@@ -157,7 +172,7 @@ func draw_maze():
 		for c in range(COLS):
 			var tile_type = WALL if maze[r][c] == 1 else PATH
 			# TileMapLayer uses (x, y) which is (col, row), not (row, col)
-			tilemaplayer.set_cell(Vector2i(c, r), 0, tile_type )
+			tilemaplayer.set_cell(Vector2i(c, r), 0, tile_type)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

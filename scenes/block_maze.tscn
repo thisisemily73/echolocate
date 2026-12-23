@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bbxqdkxq1g88h" path="res://scripts/block_maze.gd" id="1_hocgb"]
 [ext_resource type="Texture2D" uid="uid://43tpwfk5rnoo" path="res://assets/three-tilemap.png" id="2_qj8w8"]
 [ext_resource type="PackedScene" uid="uid://bpwknjww7xp3i" path="res://scenes/player.tscn" id="3_lghlc"]
+[ext_resource type="PackedScene" uid="uid://csqpbjg8d4fkq" path="res://scenes/enemy.tscn" id="4_dq306"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lghlc"]
 texture = ExtResource("2_qj8w8")
@@ -37,3 +38,5 @@ tile_set = SubResource("TileSet_lghlc")
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=2139789759]
 color = Color(0.050980393, 0.050980393, 0.050980393, 1)
+
+[node name="Enemy" parent="." unique_id=271742966 instance=ExtResource("4_dq306")]
