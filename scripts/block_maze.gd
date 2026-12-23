@@ -14,6 +14,11 @@ const PATH = Vector2i(1, 0)
 # This will become a 2D list (a grid) of 1s (walls) and 0s (paths)
 var maze = []
 
+# Cell settings for the exit
+var exit_cell: Vector2i = Vector2i(-1, -1)
+var exit_world_pos: Vector2 = Vector2.ZERO
+
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	generate_maze()
@@ -39,8 +44,11 @@ func generate_maze():
 	# Start digging tunnels from (1, 1)
 	carve_passage(start_row, start_col)
 
-	# Draw the finished maze onto the TileMapLayer
+	# Places the maze exist and draws the finished maze onto the TileMapLayer
+	place_exit()
 	draw_maze()
+	tilemaplayer.set_cell(exit_cell, 0, Vector2i(2, 0)) # swap (2, 0) for whatever exit tile you have
+
 
 func carve_passage(row, col):
 	# Jump by 2 tiles at a time so there's always a 1-tile wall separating hallways
@@ -73,6 +81,59 @@ func carve_passage(row, col):
 
 				# Keep digging from that new spot until it hits a dead end, then backtrack
 				carve_passage(new_row, new_col)
+
+# Counts how many open floor neighbors (0s) surround tile (r, c).
+# A dead end has count == 1.
+func count_open_neighbors(r: int, c: int) -> int:
+	var open_count := 0
+	var offsets: Array[Vector2i] = [
+		Vector2i(0, -1),
+		Vector2i(1, 0),
+		Vector2i(0, 1),
+		Vector2i(-1, 0),
+	]
+	for off in offsets:
+		var nr: int = r + off.y
+		var nc: int = c + off.x
+		if nr >= 0 and nr < ROWS and nc >= 0 and nc < COLS and maze[nr][nc] == 0:
+			open_count += 1
+	return open_count
+
+
+func place_exit() -> void:
+	var start := Vector2i(1, 1)
+	var dead_ends: Array[Vector2i] = []
+	var fallback_paths: Array[Vector2i] = []
+
+	# Scan interior tiles for open paths and dead ends
+	for r in range(1, ROWS - 1):
+		for c in range(1, COLS - 1):
+			if maze[r][c] != 0:
+				continue
+			var cell := Vector2i(c, r)
+			if cell == start:
+				continue
+			fallback_paths.append(cell)
+			if count_open_neighbors(r, c) == 1:
+				dead_ends.append(cell)
+
+	var pool := dead_ends if dead_ends.size() > 0 else fallback_paths
+
+	# Sort farthest from (1, 1) first using grid distance
+	pool.sort_custom(func(a: Vector2i, b: Vector2i) -> bool:
+		var da: int = abs(a.x - start.x) + abs(a.y - start.y)
+		var db: int = abs(b.x - start.x) + abs(b.y - start.y)
+		return da > db
+	)
+
+
+	# Pick one of the 5 farthest dead ends for variety
+	var choices := mini(5, pool.size())
+	exit_cell = pool[randi() % choices]
+
+	# Convert grid coords -> pixel position in the game world
+	exit_world_pos = tilemaplayer.to_global(tilemaplayer.map_to_local(exit_cell))
+
 
 # Loop through the 1s and 0s grid and paint the matching tiles
 func draw_maze():
