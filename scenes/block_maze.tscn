@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://crffg7kg8ismn"]
+
+[ext_resource type="Script" uid="uid://bbxqdkxq1g88h" path="res://scripts/block_maze.gd" id="1_hocgb"]
+[ext_resource type="Texture2D" uid="uid://bbg8yiq2hlfmw" path="res://assets/wall-path.png" id="2_qj8w8"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lghlc"]
+texture = ExtResource("2_qj8w8")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_qj8w8"]
+tile_size = Vector2i(32, 32)
+sources/0 = SubResource("TileSetAtlasSource_lghlc")
+
+[node name="block_maze" type="Node2D" unique_id=1394526026]
+script = ExtResource("1_hocgb")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1293553262]
+tile_set = SubResource("TileSet_qj8w8")
