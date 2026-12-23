@@ -3,9 +3,13 @@ extends Node2D
 # Grabs the TileMapLayer node for painting tiles onto it
 @onready var tilemaplayer = $TileMapLayer
 
+# Grabs the Player node for insertion into the game
+@onready var player: CharacterBody2D = $Player
+
+
 # Size of the grid (odd numbers work best so the maze has clean outer walls)
-const ROWS = 25
-const COLS = 25
+const ROWS = 15
+const COLS = 15
 
 # Tile coordinates in TileSet image (column, row)
 const WALL = Vector2i(0, 0)
@@ -44,10 +48,20 @@ func generate_maze():
 	# Start digging tunnels from (1, 1)
 	carve_passage(start_row, start_col)
 
-	# Places the maze exist and draws the finished maze onto the TileMapLayer
+	# Places the maze exit and draws the finished maze onto the TileMapLayer
 	place_exit()
 	draw_maze()
-	tilemaplayer.set_cell(exit_cell, 0, Vector2i(2, 0)) # swap (2, 0) for whatever exit tile you have
+	tilemaplayer.set_cell(exit_cell, 0, Vector2i(2, 0))
+
+	# Places the maze exit and draws the finished maze onto the TileMapLayer
+	place_exit()
+	draw_maze()
+	tilemaplayer.set_cell(exit_cell, 0, Vector2i(2, 0))
+
+	# Put the player at the start tile (1, 1)
+	var start_world_pos: Vector2 = tilemaplayer.to_global(tilemaplayer.map_to_local(Vector2i(1, 1)))
+	player.global_position = start_world_pos
+
 
 
 func carve_passage(row, col):

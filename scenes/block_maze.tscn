@@ -2,11 +2,13 @@
 
 [ext_resource type="Script" uid="uid://bbxqdkxq1g88h" path="res://scripts/block_maze.gd" id="1_hocgb"]
 [ext_resource type="Texture2D" uid="uid://43tpwfk5rnoo" path="res://assets/three-tilemap.png" id="2_qj8w8"]
+[ext_resource type="PackedScene" uid="uid://bpwknjww7xp3i" path="res://scenes/player.tscn" id="3_lghlc"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lghlc"]
 texture = ExtResource("2_qj8w8")
 texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
 1:0/0 = 0
 2:0/0 = 0
 3:0/0 = 0
@@ -21,10 +23,14 @@ texture_region_size = Vector2i(32, 32)
 
 [sub_resource type="TileSet" id="TileSet_lghlc"]
 tile_size = Vector2i(32, 32)
+physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_lghlc")
 
 [node name="block_maze" type="Node2D" unique_id=1394526026]
 script = ExtResource("1_hocgb")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1293553262]
+scale = Vector2(2, 2)
 tile_set = SubResource("TileSet_lghlc")
+
+[node name="Player" parent="." unique_id=221088902 instance=ExtResource("3_lghlc")]
