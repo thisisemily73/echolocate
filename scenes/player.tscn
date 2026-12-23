@@ -5,6 +5,25 @@
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lghlc"]
 
+[sub_resource type="Gradient" id="Gradient_g2els"]
+colors = PackedColorArray(1, 1, 1, 1, 0.050980393, 0.050980393, 0.050980393, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_d6hie"]
+gradient = SubResource("Gradient_g2els")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="Gradient" id="Gradient_qhqgy"]
+offsets = PackedFloat32Array(0, 0.6686747, 1)
+colors = PackedColorArray(1, 1, 1, 0, 0.57254905, 0.78039217, 0.79607844, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_vgj8y"]
+gradient = SubResource("Gradient_qhqgy")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
 [node name="Player" type="CharacterBody2D" unique_id=221088902]
 script = ExtResource("1_3vyb7")
 
@@ -16,6 +35,16 @@ texture = ExtResource("2_g2els")
 shape = SubResource("RectangleShape2D_lghlc")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1081863178]
-zoom = Vector2(4, 4)
+zoom = Vector2(2.5, 2.5)
 position_smoothing_enabled = true
 position_smoothing_speed = 10.0
+
+[node name="FOV_Light" type="PointLight2D" parent="." unique_id=590409684]
+energy = 0.8
+texture = SubResource("GradientTexture2D_d6hie")
+texture_scale = 3.0
+
+[node name="SonarLight" type="PointLight2D" parent="." unique_id=1685964941]
+energy = 0.0
+texture = SubResource("GradientTexture2D_vgj8y")
+texture_scale = 0.1
